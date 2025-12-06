@@ -19,13 +19,13 @@ importers:
         version: 3.2.0(graphql@16.8.1)
       '@next/env':
         specifier: ^15.5.6
-        version: 15.5.6
+        version: 15.5.7
       '@types/react-dom':
         specifier: ^18.2.15
         version: 18.3.0
       '@u-wave/react-vimeo':
         specifier: ^0.9.12
-        version: 0.9.12(react@18.2.0)
+        version: 0.9.12(react@19.2.1)
       classnames:
         specifier: ^2.3.2
         version: 2.5.1
@@ -46,61 +46,61 @@ importers:
         version: 16.8.1
       hamburger-react:
         specifier: ^2.5.0
-        version: 2.5.1(react@18.2.0)
+        version: 2.5.1(react@19.2.1)
       next:
         specifier: 15.5.7
-        version: 15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@18.3.1(react@18.2.0))(react@18.2.0)(sass@1.77.4)
+        version: 15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@19.2.1(react@19.2.1))(react@19.2.1)(sass@1.77.4)
       next-auth:
         specifier: ^4.24.11
-        version: 4.24.11(next@15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@18.3.1(react@18.2.0))(react@18.2.0)(sass@1.77.4))(react-dom@18.3.1(react@18.2.0))(react@18.2.0)
+        version: 4.24.11(next@15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@19.2.1(react@19.2.1))(react@19.2.1)(sass@1.77.4))(react-dom@19.2.1(react@19.2.1))(react@19.2.1)
       next-dato-utils:
-        specifier: github:bebejane/next-dato-utils#v2.0.82
-        version: https://codeload.github.com/bebejane/next-dato-utils/tar.gz/b3fdfb85332fade1d9b4a18e3505fb798904ddc9(@datocms/cda-client@0.2.7(graphql@16.8.1))(@datocms/cma-client-browser@5.1.24)(@datocms/cma-client-node@5.1.24)(@datocms/cma-client@5.1.24)(@types/react@18.3.3)(datocms-structured-text-utils@5.1.6)(graphql@16.8.1)(next@15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@18.3.1(react@18.2.0))(react@18.2.0)(sass@1.77.4))(postmark@3.11.0)(react-datocms@7.2.3(@types/react-dom@18.3.0)(@types/react@18.3.3)(graphql@16.8.1)(react-dom@18.3.1(react@18.2.0))(react@18.2.0))(react-dom@18.3.1(react@18.2.0))(react@18.2.0)(sass@1.77.4)(zod@3.23.8)
+        specifier: github:bebejane/next-dato-utils#v2.0.83
+        version: https://codeload.github.com/bebejane/next-dato-utils/tar.gz/a3005036824e96dbdc12630f9575082527a0d9a5(@datocms/cda-client@0.2.7(graphql@16.8.1))(@datocms/cma-client-browser@5.1.24)(@datocms/cma-client-node@5.1.24)(@datocms/cma-client@5.1.24)(@types/react@18.3.3)(datocms-structured-text-utils@5.1.6)(graphql@16.8.1)(next@15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@19.2.1(react@19.2.1))(react@19.2.1)(sass@1.77.4))(postmark@3.11.0)(react-datocms@7.2.3(@types/react-dom@18.3.0)(@types/react@18.3.3)(graphql@16.8.1)(react-dom@19.2.1(react@19.2.1))(react@19.2.1))(react-dom@19.2.1(react@19.2.1))(react@19.2.1)(sass@1.77.4)(zod@3.23.8)
       next-impl-getters:
         specifier: ^0.2.0
-        version: 0.2.0(next@15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@18.3.1(react@18.2.0))(react@18.2.0)(sass@1.77.4))(react-dom@18.3.1(react@18.2.0))(react@18.2.0)
+        version: 0.2.0(next@15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@19.2.1(react@19.2.1))(react@19.2.1)(sass@1.77.4))(react-dom@19.2.1(react@19.2.1))(react@19.2.1)
       next-seo:
         specifier: ^5.15.0
-        version: 5.15.0(next@15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@18.3.1(react@18.2.0))(react@18.2.0)(sass@1.77.4))(react-dom@18.3.1(react@18.2.0))(react@18.2.0)
+        version: 5.15.0(next@15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@19.2.1(react@19.2.1))(react@19.2.1)(sass@1.77.4))(react-dom@19.2.1(react@19.2.1))(react@19.2.1)
       next-sitemap:
         specifier: ^3.1.55
-        version: 3.1.55(@next/env@15.5.6)(next@15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@18.3.1(react@18.2.0))(react@18.2.0)(sass@1.77.4))
+        version: 3.1.55(@next/env@15.5.7)(next@15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@19.2.1(react@19.2.1))(react@19.2.1)(sass@1.77.4))
       nextjs-google-analytics:
         specifier: ^2.3.3
-        version: 2.3.3(next@15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@18.3.1(react@18.2.0))(react@18.2.0)(sass@1.77.4))(react@18.2.0)
+        version: 2.3.3(next@15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@19.2.1(react@19.2.1))(react@19.2.1)(sass@1.77.4))(react@19.2.1)
       postmark:
         specifier: ^3.1.2
         version: 3.11.0
       react:
-        specifier: 18.2.0
-        version: 18.2.0
+        specifier: 19.2.1
+        version: 19.2.1
       react-datocms:
         specifier: ^7.2.3
-        version: 7.2.3(@types/react-dom@18.3.0)(@types/react@18.3.3)(graphql@16.8.1)(react-dom@18.3.1(react@18.2.0))(react@18.2.0)
+        version: 7.2.3(@types/react-dom@18.3.0)(@types/react@18.3.3)(graphql@16.8.1)(react-dom@19.2.1(react@19.2.1))(react@19.2.1)
       react-dom:
-        specifier: ^18.3.1
-        version: 18.3.1(react@18.2.0)
+        specifier: ^19.2.1
+        version: 19.2.1(react@19.2.1)
       react-hook-form:
         specifier: ^7.48.2
-        version: 7.51.5(react@18.2.0)
+        version: 7.51.5(react@19.2.1)
       react-icons:
         specifier: ^4.11.0
-        version: 4.12.0(react@18.2.0)
+        version: 4.12.0(react@19.2.1)
       react-intersection-observer:
         specifier: ^9.5.3
-        version: 9.10.2(react-dom@18.3.1(react@18.2.0))(react@18.2.0)
+        version: 9.10.2(react-dom@19.2.1(react@19.2.1))(react@19.2.1)
       react-youtube:
         specifier: ^10.1.0
-        version: 10.1.0(react@18.2.0)
+        version: 10.1.0(react@19.2.1)
       rooks:
         specifier: ^7.14.1
-        version: 7.14.1(react-dom@18.3.1(react@18.2.0))(react@18.2.0)
+        version: 7.14.1(react-dom@19.2.1(react@19.2.1))(react@19.2.1)
       sass:
         specifier: ^1.69.5
         version: 1.77.4
       scroll-data-hook:
         specifier: ^1.0.4
-        version: 1.0.4(react@18.2.0)
+        version: 1.0.4(react@19.2.1)
       swiper:
         specifier: ^8.4.7
         version: 8.4.7
@@ -990,9 +990,6 @@ packages:
 
   '@mux/playback-core@0.24.0':
     resolution: {integrity: sha512-OFBSlBwCvwb8fhOVLXwydbY/HQNMbp/pz9w/gGJxntt7ugup65UNrJlwuYzRs0wILnSmms6Oav4bWkjDKwYHIA==}
-
-  '@next/env@15.5.6':
-    resolution: {integrity: sha512-3qBGRW+sCGzgbpc5TS1a0p7eNxnOarGVQhZxfvTdnV0gFI61lX7QNtQ4V1TSREctXzYn5NetbUsLvyqwLFJM6Q==}
 
   '@next/env@15.5.7':
     resolution: {integrity: sha512-4h6Y2NyEkIEN7Z8YxkA27pq6zTkS09bUSYC0xjd0NpwFxjnIKeZEeH591o5WECSmjpUhLn3H2QLJcDye3Uzcvg==}
@@ -2820,9 +2817,9 @@ packages:
       nodemailer:
         optional: true
 
-  next-dato-utils@https://codeload.github.com/bebejane/next-dato-utils/tar.gz/b3fdfb85332fade1d9b4a18e3505fb798904ddc9:
-    resolution: {tarball: https://codeload.github.com/bebejane/next-dato-utils/tar.gz/b3fdfb85332fade1d9b4a18e3505fb798904ddc9}
-    version: 2.0.82
+  next-dato-utils@https://codeload.github.com/bebejane/next-dato-utils/tar.gz/a3005036824e96dbdc12630f9575082527a0d9a5:
+    resolution: {tarball: https://codeload.github.com/bebejane/next-dato-utils/tar.gz/a3005036824e96dbdc12630f9575082527a0d9a5}
+    version: 2.0.83
     engines: {node: '>=0.18'}
     hasBin: true
     peerDependencies:
@@ -3182,10 +3179,10 @@ packages:
     peerDependencies:
       react: '>= 16.12.0 || ^19.0.0-rc'
 
-  react-dom@18.3.1:
-    resolution: {integrity: sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw==}
+  react-dom@19.2.1:
+    resolution: {integrity: sha512-ibrK8llX2a4eOskq1mXKu/TGZj9qzomO+sNfO98M6d9zIPOEhlBkMkBUBLd1vgS0gQsLDBzA+8jJBVXDnfHmJg==}
     peerDependencies:
-      react: ^18.3.1
+      react: ^19.2.1
 
   react-hook-form@7.51.5:
     resolution: {integrity: sha512-J2ILT5gWx1XUIJRETiA7M19iXHlG74+6O3KApzvqB/w8S5NQR7AbU8HVZrMALdmDgWpRPYiZJl0zx8Z4L2mP6Q==}
@@ -3226,8 +3223,8 @@ packages:
     peerDependencies:
       react: '>=0.14.1'
 
-  react@18.2.0:
-    resolution: {integrity: sha512-/3IjMdb2L9QbBdWiW5e3P2/npwMBaU9mHCSCUzNln0ZCYbcfTsGbTJrU/kGemdH2IWmB2ioZ+zkxtmq6g09fGQ==}
+  react@19.2.1:
+    resolution: {integrity: sha512-DGrYcCWK7tvYMnWh79yrPHt+vdx9tY+1gPZa7nJQtO/p8bLTDaHp4dzwEhQB7pZ4Xe3ok4XKuEPrVuc+wlpkmw==}
     engines: {node: '>=0.10.0'}
 
   readable-stream@3.6.2:
@@ -3358,8 +3355,8 @@ packages:
     engines: {node: '>=14.0.0'}
     hasBin: true
 
-  scheduler@0.23.2:
-    resolution: {integrity: sha512-UOShsPwz7NrMUqhR6t0hWjFduvOzbtv7toDH1/hIrfRNIDBnnBWd0CwJTGvTpngVlmwGCdP9/Zl/tVrDqcuYzQ==}
+  scheduler@0.27.0:
+    resolution: {integrity: sha512-eNv+WrVbKu1f3vbYJT/xtiF5syA5HPIMtf9IgY/nKg0sWqzAUEvqY/xm7OcZc/qafLx/iO9FgOmeSAp4v5ti/Q==}
 
   scroll-data-hook@1.0.4:
     resolution: {integrity: sha512-eeLGAjQAHAFBmUXl0/j+fcrBlG6ToUNTKDusuK4h62Z4enMuad/0oszg28fDAPArzt9Ry4uzK6x2ah+cOnD4EA==}
@@ -4993,13 +4990,13 @@ snapshots:
 
   '@kamilkisiela/fast-url-parser@1.1.4': {}
 
-  '@mux/mux-player-react@2.7.0(@types/react-dom@18.3.0)(@types/react@18.3.3)(react-dom@18.3.1(react@18.2.0))(react@18.2.0)':
+  '@mux/mux-player-react@2.7.0(@types/react-dom@18.3.0)(@types/react@18.3.3)(react-dom@19.2.1(react@19.2.1))(react@19.2.1)':
     dependencies:
       '@mux/mux-player': 2.7.0
       '@mux/playback-core': 0.24.0
       prop-types: 15.8.1
-      react: 18.2.0
-      react-dom: 18.3.1(react@18.2.0)
+      react: 19.2.1
+      react-dom: 19.2.1(react@19.2.1)
     optionalDependencies:
       '@types/react': 18.3.3
       '@types/react-dom': 18.3.0
@@ -5021,8 +5018,6 @@ snapshots:
     dependencies:
       hls.js: 1.5.10
       mux-embed: 5.2.1
-
-  '@next/env@15.5.6': {}
 
   '@next/env@15.5.7': {}
 
@@ -5245,13 +5240,13 @@ snapshots:
       '@typescript-eslint/types': 5.62.0
       eslint-visitor-keys: 3.4.3
 
-  '@u-wave/react-vimeo@0.9.12(react@18.2.0)':
+  '@u-wave/react-vimeo@0.9.12(react@19.2.1)':
     dependencies:
       '@types/react': 18.3.3
       '@types/vimeo__player': 2.18.3
       '@vimeo/player': 2.25.1
       prop-types: 15.8.1
-      react: 18.2.0
+      react: 19.2.1
 
   '@ungap/structured-clone@1.2.0': {}
 
@@ -6427,9 +6422,9 @@ snapshots:
 
   graphql@16.8.1: {}
 
-  hamburger-react@2.5.1(react@18.2.0):
+  hamburger-react@2.5.1(react@19.2.1):
     dependencies:
-      react: 18.2.0
+      react: 19.2.1
 
   has-bigints@1.0.2: {}
 
@@ -7267,22 +7262,22 @@ snapshots:
 
   natural-compare@1.4.0: {}
 
-  next-auth@4.24.11(next@15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@18.3.1(react@18.2.0))(react@18.2.0)(sass@1.77.4))(react-dom@18.3.1(react@18.2.0))(react@18.2.0):
+  next-auth@4.24.11(next@15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@19.2.1(react@19.2.1))(react@19.2.1)(sass@1.77.4))(react-dom@19.2.1(react@19.2.1))(react@19.2.1):
     dependencies:
       '@babel/runtime': 7.24.6
       '@panva/hkdf': 1.1.1
       cookie: 0.7.2
       jose: 4.15.5
-      next: 15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@18.3.1(react@18.2.0))(react@18.2.0)(sass@1.77.4)
+      next: 15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@19.2.1(react@19.2.1))(react@19.2.1)(sass@1.77.4)
       oauth: 0.9.15
       openid-client: 5.6.5
       preact: 10.22.0
       preact-render-to-string: 5.2.6(preact@10.22.0)
-      react: 18.2.0
-      react-dom: 18.3.1(react@18.2.0)
+      react: 19.2.1
+      react-dom: 19.2.1(react@19.2.1)
       uuid: 8.3.2
 
-  next-dato-utils@https://codeload.github.com/bebejane/next-dato-utils/tar.gz/b3fdfb85332fade1d9b4a18e3505fb798904ddc9(@datocms/cda-client@0.2.7(graphql@16.8.1))(@datocms/cma-client-browser@5.1.24)(@datocms/cma-client-node@5.1.24)(@datocms/cma-client@5.1.24)(@types/react@18.3.3)(datocms-structured-text-utils@5.1.6)(graphql@16.8.1)(next@15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@18.3.1(react@18.2.0))(react@18.2.0)(sass@1.77.4))(postmark@3.11.0)(react-datocms@7.2.3(@types/react-dom@18.3.0)(@types/react@18.3.3)(graphql@16.8.1)(react-dom@18.3.1(react@18.2.0))(react@18.2.0))(react-dom@18.3.1(react@18.2.0))(react@18.2.0)(sass@1.77.4)(zod@3.23.8):
+  next-dato-utils@https://codeload.github.com/bebejane/next-dato-utils/tar.gz/a3005036824e96dbdc12630f9575082527a0d9a5(@datocms/cda-client@0.2.7(graphql@16.8.1))(@datocms/cma-client-browser@5.1.24)(@datocms/cma-client-node@5.1.24)(@datocms/cma-client@5.1.24)(@types/react@18.3.3)(datocms-structured-text-utils@5.1.6)(graphql@16.8.1)(next@15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@19.2.1(react@19.2.1))(react@19.2.1)(sass@1.77.4))(postmark@3.11.0)(react-datocms@7.2.3(@types/react-dom@18.3.0)(@types/react@18.3.3)(graphql@16.8.1)(react-dom@19.2.1(react@19.2.1))(react@19.2.1))(react-dom@19.2.1(react@19.2.1))(react@19.2.1)(sass@1.77.4)(zod@3.23.8):
     dependencies:
       '@datocms/cda-client': 0.2.7(graphql@16.8.1)
       '@datocms/cma-client': 5.1.24
@@ -7297,15 +7292,15 @@ snapshots:
       get-tsconfig: 4.13.0
       graphql: 16.8.1
       ico-utils: 0.1.5
-      next: 15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@18.3.1(react@18.2.0))(react@18.2.0)(sass@1.77.4)
+      next: 15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@19.2.1(react@19.2.1))(react@19.2.1)(sass@1.77.4)
       pluralize: 8.0.0
       postmark: 3.11.0
       prettier: 3.6.2
       pretty-bytes: 6.1.1
-      react: 18.2.0
-      react-datocms: 7.2.3(@types/react-dom@18.3.0)(@types/react@18.3.3)(graphql@16.8.1)(react-dom@18.3.1(react@18.2.0))(react@18.2.0)
-      react-dom: 18.3.1(react@18.2.0)
-      react-markdown: 9.1.0(@types/react@18.3.3)(react@18.2.0)
+      react: 19.2.1
+      react-datocms: 7.2.3(@types/react-dom@18.3.0)(@types/react@18.3.3)(graphql@16.8.1)(react-dom@19.2.1(react@19.2.1))(react@19.2.1)
+      react-dom: 19.2.1(react@19.2.1)
+      react-markdown: 9.1.0(@types/react@18.3.3)(react@19.2.1)
       remark-breaks: 4.0.0
       remark-gfm: 4.0.1
       sass: 1.77.4
@@ -7315,34 +7310,34 @@ snapshots:
       - '@types/react'
       - supports-color
 
-  next-impl-getters@0.2.0(next@15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@18.3.1(react@18.2.0))(react@18.2.0)(sass@1.77.4))(react-dom@18.3.1(react@18.2.0))(react@18.2.0):
+  next-impl-getters@0.2.0(next@15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@19.2.1(react@19.2.1))(react@19.2.1)(sass@1.77.4))(react-dom@19.2.1(react@19.2.1))(react@19.2.1):
     dependencies:
-      next: 15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@18.3.1(react@18.2.0))(react@18.2.0)(sass@1.77.4)
-      react: 18.2.0
-      react-dom: 18.3.1(react@18.2.0)
+      next: 15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@19.2.1(react@19.2.1))(react@19.2.1)(sass@1.77.4)
+      react: 19.2.1
+      react-dom: 19.2.1(react@19.2.1)
 
-  next-seo@5.15.0(next@15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@18.3.1(react@18.2.0))(react@18.2.0)(sass@1.77.4))(react-dom@18.3.1(react@18.2.0))(react@18.2.0):
+  next-seo@5.15.0(next@15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@19.2.1(react@19.2.1))(react@19.2.1)(sass@1.77.4))(react-dom@19.2.1(react@19.2.1))(react@19.2.1):
     dependencies:
-      next: 15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@18.3.1(react@18.2.0))(react@18.2.0)(sass@1.77.4)
-      react: 18.2.0
-      react-dom: 18.3.1(react@18.2.0)
+      next: 15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@19.2.1(react@19.2.1))(react@19.2.1)(sass@1.77.4)
+      react: 19.2.1
+      react-dom: 19.2.1(react@19.2.1)
 
-  next-sitemap@3.1.55(@next/env@15.5.6)(next@15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@18.3.1(react@18.2.0))(react@18.2.0)(sass@1.77.4)):
+  next-sitemap@3.1.55(@next/env@15.5.7)(next@15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@19.2.1(react@19.2.1))(react@19.2.1)(sass@1.77.4)):
     dependencies:
       '@corex/deepmerge': 4.0.43
-      '@next/env': 15.5.6
+      '@next/env': 15.5.7
       minimist: 1.2.8
-      next: 15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@18.3.1(react@18.2.0))(react@18.2.0)(sass@1.77.4)
+      next: 15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@19.2.1(react@19.2.1))(react@19.2.1)(sass@1.77.4)
 
-  next@15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@18.3.1(react@18.2.0))(react@18.2.0)(sass@1.77.4):
+  next@15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@19.2.1(react@19.2.1))(react@19.2.1)(sass@1.77.4):
     dependencies:
       '@next/env': 15.5.7
       '@swc/helpers': 0.5.15
       caniuse-lite: 1.0.30001627
       postcss: 8.4.31
-      react: 18.2.0
-      react-dom: 18.3.1(react@18.2.0)
-      styled-jsx: 5.1.6(@babel/core@7.24.6)(react@18.2.0)
+      react: 19.2.1
+      react-dom: 19.2.1(react@19.2.1)
+      styled-jsx: 5.1.6(@babel/core@7.24.6)(react@19.2.1)
     optionalDependencies:
       '@next/swc-darwin-arm64': 15.5.7
       '@next/swc-darwin-x64': 15.5.7
@@ -7359,10 +7354,10 @@ snapshots:
       - '@babel/core'
       - babel-plugin-macros
 
-  nextjs-google-analytics@2.3.3(next@15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@18.3.1(react@18.2.0))(react@18.2.0)(sass@1.77.4))(react@18.2.0):
+  nextjs-google-analytics@2.3.3(next@15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@19.2.1(react@19.2.1))(react@19.2.1)(sass@1.77.4))(react@19.2.1):
     dependencies:
-      next: 15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@18.3.1(react@18.2.0))(react@18.2.0)(sass@1.77.4)
-      react: 18.2.0
+      next: 15.5.7(@babel/core@7.24.6)(@opentelemetry/api@1.9.0)(react-dom@19.2.1(react@19.2.1))(react@19.2.1)(sass@1.77.4)
+      react: 19.2.1
     optionalDependencies:
       fsevents: 2.3.3
 
@@ -7650,45 +7645,44 @@ snapshots:
     dependencies:
       performance-now: 2.1.0
 
-  react-datocms@7.2.3(@types/react-dom@18.3.0)(@types/react@18.3.3)(graphql@16.8.1)(react-dom@18.3.1(react@18.2.0))(react@18.2.0):
+  react-datocms@7.2.3(@types/react-dom@18.3.0)(@types/react@18.3.3)(graphql@16.8.1)(react-dom@19.2.1(react@19.2.1))(react@19.2.1):
     dependencies:
-      '@mux/mux-player-react': 2.7.0(@types/react-dom@18.3.0)(@types/react@18.3.3)(react-dom@18.3.1(react@18.2.0))(react@18.2.0)
+      '@mux/mux-player-react': 2.7.0(@types/react-dom@18.3.0)(@types/react@18.3.3)(react-dom@19.2.1(react@19.2.1))(react@19.2.1)
       datocms-listen: 0.1.15(graphql@16.8.1)
       datocms-structured-text-generic-html-renderer: 5.1.6
       datocms-structured-text-utils: 5.1.6
-      react: 18.2.0
-      react-intersection-observer: 9.10.2(react-dom@18.3.1(react@18.2.0))(react@18.2.0)
+      react: 19.2.1
+      react-intersection-observer: 9.10.2(react-dom@19.2.1(react@19.2.1))(react@19.2.1)
       react-string-replace: 1.1.1
-      use-deep-compare-effect: 1.8.1(react@18.2.0)
+      use-deep-compare-effect: 1.8.1(react@19.2.1)
     transitivePeerDependencies:
       - '@types/react'
       - '@types/react-dom'
       - graphql
       - react-dom
 
-  react-dom@18.3.1(react@18.2.0):
+  react-dom@19.2.1(react@19.2.1):
     dependencies:
-      loose-envify: 1.4.0
-      react: 18.2.0
-      scheduler: 0.23.2
+      react: 19.2.1
+      scheduler: 0.27.0
 
-  react-hook-form@7.51.5(react@18.2.0):
+  react-hook-form@7.51.5(react@19.2.1):
     dependencies:
-      react: 18.2.0
+      react: 19.2.1
 
-  react-icons@4.12.0(react@18.2.0):
+  react-icons@4.12.0(react@19.2.1):
     dependencies:
-      react: 18.2.0
+      react: 19.2.1
 
-  react-intersection-observer@9.10.2(react-dom@18.3.1(react@18.2.0))(react@18.2.0):
+  react-intersection-observer@9.10.2(react-dom@19.2.1(react@19.2.1))(react@19.2.1):
     dependencies:
-      react: 18.2.0
+      react: 19.2.1
     optionalDependencies:
-      react-dom: 18.3.1(react@18.2.0)
+      react-dom: 19.2.1(react@19.2.1)
 
   react-is@16.13.1: {}
 
-  react-markdown@9.1.0(@types/react@18.3.3)(react@18.2.0):
+  react-markdown@9.1.0(@types/react@18.3.3)(react@19.2.1):
     dependencies:
       '@types/hast': 3.0.4
       '@types/mdast': 4.0.4
@@ -7697,7 +7691,7 @@ snapshots:
       hast-util-to-jsx-runtime: 2.3.6
       html-url-attributes: 3.0.1
       mdast-util-to-hast: 13.2.0
-      react: 18.2.0
+      react: 19.2.1
       remark-parse: 11.0.0
       remark-rehype: 11.1.2
       unified: 11.0.5
@@ -7708,18 +7702,16 @@ snapshots:
 
   react-string-replace@1.1.1: {}
 
-  react-youtube@10.1.0(react@18.2.0):
+  react-youtube@10.1.0(react@19.2.1):
     dependencies:
       fast-deep-equal: 3.1.3
       prop-types: 15.8.1
-      react: 18.2.0
+      react: 19.2.1
       youtube-player: 5.5.2
     transitivePeerDependencies:
       - supports-color
 
-  react@18.2.0:
-    dependencies:
-      loose-envify: 1.4.0
+  react@19.2.1: {}
 
   readable-stream@3.6.2:
     dependencies:
@@ -7841,14 +7833,14 @@ snapshots:
     dependencies:
       glob: 7.2.3
 
-  rooks@7.14.1(react-dom@18.3.1(react@18.2.0))(react@18.2.0):
+  rooks@7.14.1(react-dom@19.2.1(react@19.2.1))(react@19.2.1):
     dependencies:
       fast-deep-equal: 3.1.3
       lodash.debounce: 4.0.8
       raf: 3.4.1
-      react: 18.2.0
-      react-dom: 18.3.1(react@18.2.0)
-      use-sync-external-store: 1.2.0(react@18.2.0)
+      react: 19.2.1
+      react-dom: 19.2.1(react@19.2.1)
+      use-sync-external-store: 1.2.0(react@19.2.1)
 
   run-async@2.4.1: {}
 
@@ -7883,13 +7875,11 @@ snapshots:
       immutable: 4.3.6
       source-map-js: 1.2.0
 
-  scheduler@0.23.2:
-    dependencies:
-      loose-envify: 1.4.0
+  scheduler@0.27.0: {}
 
-  scroll-data-hook@1.0.4(react@18.2.0):
+  scroll-data-hook@1.0.4(react@19.2.1):
     dependencies:
-      react: 18.2.0
+      react: 19.2.1
 
   scuid@1.1.0: {}
 
@@ -8088,10 +8078,10 @@ snapshots:
     dependencies:
       inline-style-parser: 0.2.4
 
-  styled-jsx@5.1.6(@babel/core@7.24.6)(react@18.2.0):
+  styled-jsx@5.1.6(@babel/core@7.24.6)(react@19.2.1):
     dependencies:
       client-only: 0.0.1
-      react: 18.2.0
+      react: 19.2.1
     optionalDependencies:
       '@babel/core': 7.24.6
 
@@ -8290,15 +8280,15 @@ snapshots:
 
   urlpattern-polyfill@8.0.2: {}
 
-  use-deep-compare-effect@1.8.1(react@18.2.0):
+  use-deep-compare-effect@1.8.1(react@19.2.1):
     dependencies:
       '@babel/runtime': 7.24.6
       dequal: 2.0.3
-      react: 18.2.0
+      react: 19.2.1
 
-  use-sync-external-store@1.2.0(react@18.2.0):
+  use-sync-external-store@1.2.0(react@19.2.1):
     dependencies:
-      react: 18.2.0
+      react: 19.2.1
 
   util-deprecate@1.0.2: {}
 

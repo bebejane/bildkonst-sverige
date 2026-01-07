@@ -41,6 +41,8 @@
 		"react-hook-form": "^7.48.2",
 		"react-icons": "^4.11.0",
 		"react-intersection-observer": "^9.5.3",
+		"react-vimeo": "^2.0.0",
+		"react-youtube": "^10.1.0",
 		"sass": "^1.69.5",
 		"scroll-data-hook": "^1.0.4",
 		"swiper": "^8.4.7",

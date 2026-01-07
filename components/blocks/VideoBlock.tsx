@@ -1,54 +1,50 @@
-import s from "./Video.module.scss"
-import { useEffect, useRef, useState } from "react";
-import { useWindowSize } from 'usehooks-ts'
-import Youtube from 'react-youtube'
-import Vimeo from '@u-wave/react-vimeo'
-import { DatoMarkdown as Markdown } from "dato-nextjs-utils/components";
+'use client';
 
-export type Props = {
-  data: VideoRecord
-}
+import s from './VideoBlock.module.scss';
+import { useEffect, useRef, useState } from 'react';
+import { useWindowSize } from 'rooks';
+import Youtube from 'react-youtube';
+import Vimeo from '@u-wave/react-vimeo';
+import classNames from 'classnames';
 
-export default function Video({ data }: Props) {
+export default function VideoBlock({ data }) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [height, setHeight] = useState(360);
+  const { innerWidth, innerHeight } = useWindowSize();
 
-  const ref = useRef<HTMLDivElement | null>(null)
-  const [videoHeight, setVideoHeight] = useState(360);
-  const { width, height } = useWindowSize()
+  useEffect(() => {
+    setHeight((ref.current?.clientWidth / 16) * 9);
+  }, [innerWidth, innerHeight, data, ref]);
 
-  useEffect(() => setVideoHeight((ref.current?.clientWidth / 16) * 9), [width, height, data, ref]) // Set to 16:9
+  if (!data || !data.video) return null;
 
-  if (!data || !data.video) return null
-
-  const { provider, providerUid } = data.video
-  const { title } = data;
-  const style = { height: `${videoHeight}px`, width: '100%' }
+  const { caption } = data;
+  const { provider, providerUid, title } = data.video;
+  const style = { height: `${height}px`, width: '100%' };
 
   return (
-    <div className={s.video} ref={ref} >
-      {provider === 'youtube' ?
+    <div className={s.video} ref={ref}>
+      {provider === 'youtube' ? (
         <Youtube
           opts={{
             playerVars: {
               autoplay: false,
               controls: 0,
-              rel: 0
-            }
+              rel: 0,
+            },
           }}
           videoId={providerUid}
           className={s.player}
           style={style}
         />
-        : provider === 'vimeo' ?
-          <Vimeo video={providerUid} className={s.player} style={style} />
-          :
-          null
-      }
-      {title &&
-        <div className={s.caption}>
-          <figcaption>
-            <Markdown allowedElements={['em', 'p']}>{title}</Markdown>
-          </figcaption>
-        </div>}
+      ) : provider === 'vimeo' ? (
+        <Vimeo video={providerUid} className={s.player} style={style} />
+      ) : null}
+      {caption && (
+        <div className={classNames(s.caption, 'small', 'sans')}>
+          <figcaption>{caption}</figcaption>
+        </div>
+      )}
     </div>
-  )
+  );
 }

@@ -7,7 +7,7 @@ import s from './NavBar.module.scss';
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Hamburger from 'hamburger-react';
-import useNextAuthSession from '@/lib/hooks/useNextAuthSession';
+import { authClient } from '@/auth/auth-client';
 import { Menu, MenuItem } from '@/lib/menu';
 import { useScrollInfo } from 'next-dato-utils/hooks';
 import LoginForm from './LoginForm';
@@ -83,7 +83,7 @@ const MobileMenu = ({
 	onToggle: (o: boolean) => void;
 	setShowNewsletter: (o: boolean) => void;
 }) => {
-	const { session, error, status, refresh } = useNextAuthSession();
+	const { data: session } = authClient.useSession();
 	const initialSubId = menu.find(({ sub }) => sub?.find((el) => el?.slug === pathname))?.id;
 	const [subId, setSubId] = useState<string | null>(initialSubId ?? null);
 	return (
@@ -115,7 +115,7 @@ const MobileMenu = ({
 									{auth && !session
 										? subId === id && (
 												<li className={s.login}>
-													<LoginForm onSuccess={() => refresh()} />
+													<LoginForm />
 												</li>
 											)
 										: sub?.map(({ id, title, slug }, i) => (
@@ -182,7 +182,7 @@ const DesktopMenuPanel = ({
 	backgroundColor: string;
 	setShowNewsletter: (o: boolean) => void;
 }) => {
-	const { session, error, status, refresh } = useNextAuthSession();
+	const { data: session } = authClient.useSession();
 	const panel = menu.filter((el) => el.position === position);
 	const [subId, setSubId] = useState<string | null>(null);
 	const subPanel = panel?.find(({ id }) => subId === id);
@@ -225,7 +225,7 @@ const DesktopMenuPanel = ({
 				<ul className={cn(s.sub, s[position], subId === subPanel?.id && s.open)}>
 					{subPanel?.auth && !session ? (
 						<li className={s.login}>
-							<LoginForm onSuccess={() => refresh()} />
+							<LoginForm />
 						</li>
 					) : (
 						subPanel?.sub.map(({ id, title, slug }, i) => (

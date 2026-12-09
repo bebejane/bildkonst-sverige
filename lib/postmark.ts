@@ -1,23 +1,38 @@
 import * as postmark from 'postmark';
-import { MessageSendingResponse } from 'postmark/dist/client/models/message/Message';
 
-export const sendMail = async (to: string, template: string, templateModel: any): Promise<MessageSendingResponse> => {
+const client = new postmark.ServerClient(process.env.POSTMARK_API_TOKEN as string);
 
-  const postmarkClient = new postmark.ServerClient(process.env.POSTMARK_API_TOKEN);
-  const res = await postmarkClient.sendEmailWithTemplate({
-    From: process.env.POSTMARK_FROM_EMAIL,
-    To: to,
-    TemplateAlias: template,
-    TemplateModel: {
-      sender_name: process.env.POSTMARK_FROM_NAME,
-      site_url: process.env.NEXT_PUBLIC_SITE_URL,
-      support_email: 'info@bildkonst-sverige.se',
-      ...templateModel
-    }
-  })
+const fromEmail = process.env.POSTMARK_FROM_EMAIL as string;
+const fromName = process.env.POSTMARK_FROM_NAME;
 
-  if (res.ErrorCode)
-    throw new Error(`Det uppstod ett fel när mailet skickades. (${res.ErrorCode}) ${res.Message}`)
+const defaultOptions = {
+	From: fromName ? `${fromName} <${fromEmail}>` : fromEmail,
+};
 
-  return res
+export async function sendEmail({
+	to,
+	subject,
+	html,
+	text,
+	replyTo,
+}: {
+	to: string;
+	subject: string;
+	html: string;
+	text: string;
+	replyTo?: string;
+}) {
+	const res = await client.sendEmail({
+		...defaultOptions,
+		To: to,
+		Subject: subject,
+		HtmlBody: html,
+		TextBody: text,
+		ReplyTo: replyTo,
+	});
+
+	if (res.ErrorCode)
+		throw new Error(`Det uppstod ett fel när mailet skickades. (${res.ErrorCode}) ${res.Message}`);
+
+	return res;
 }

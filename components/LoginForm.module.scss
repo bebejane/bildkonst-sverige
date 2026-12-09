@@ -19,6 +19,18 @@
 		}
 	}
 
+	.forgot {
+		margin-top: 0.75em;
+		text-align: center;
+		font-size: 0.7em;
+		color: var(--black);
+		text-decoration: underline;
+
+		&:hover {
+			color: var(--orange);
+		}
+	}
+
 	&.submitting {
 		opacity: 0.5;
 		pointer-events: none;

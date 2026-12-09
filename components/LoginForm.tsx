@@ -1,44 +1,57 @@
-import s from './LoginForm.module.scss';
-import cn from 'classnames';
-import { useState, useEffect } from 'react';
-import { signIn } from 'next-auth/react';
+'use client';
 
-export default function LoginForm({ onSuccess }: { onSuccess: () => void }) {
+import Link from 'next/link';
+import cn from 'classnames';
+import { useState } from 'react';
+import { authClient } from '@/auth/auth-client';
+import s from './LoginForm.module.scss';
+
+function safeCallbackUrl() {
+	if (typeof window === 'undefined') return '/medlem/aktuellt';
+	const callbackUrl = new URLSearchParams(window.location.search).get('callbackUrl');
+
+	if (callbackUrl?.startsWith('/') && !callbackUrl.startsWith('//')) return callbackUrl;
+	return '/medlem/aktuellt';
+}
+
+function errorMessage(error: { code?: string; message?: string } | null) {
+	switch (error?.code) {
+		case 'INVALID_EMAIL_OR_PASSWORD':
+			return 'Felaktigt e-post eller lösenord';
+		case 'EMAIL_NOT_VERIFIED':
+			return 'Du behöver verifiera din e-postadress.';
+		case 'TOO_MANY_REQUESTS':
+			return 'För många försök. Försök igen senare.';
+		default:
+			return error?.message ?? 'Något gick fel, försök igen.';
+	}
+}
+
+export default function LoginForm() {
 	const [error, setError] = useState<string | null>(null);
 	const [submitting, setSubmitting] = useState(false);
 
-	const handleSignin = async (e) => {
+	const handleSignin = async (e: React.FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
-
 		setError(null);
 		setSubmitting(true);
 
-		const url = new URLSearchParams(window.location.search).get('callbackUrl');
-		const formData = new FormData(e.target);
+		const formData = new FormData(e.currentTarget);
 
-		signIn('credentials', {
-			redirect: false,
-			callbackUrl: '/medlem/aktuellt',
-			username: formData.get('email'),
-			password: formData.get('password'),
-		})
-			.then((result) => {
-				if (result.status === 401) setError('Felaktigt användarnamn eller lösenord');
-				else if (result.status !== 200) setError(`Något gick fel, försök igen. ${result.error}`);
-				else onSuccess();
-			})
-			.catch((error) => {
-				setError(`Något gick fel, försök igen. ${error.message ?? error}`);
-			})
-			.finally(() => {
-				setSubmitting(false);
+		try {
+			const { error } = await authClient.signIn.email({
+				email: String(formData.get('email') ?? ''),
+				password: String(formData.get('password') ?? ''),
+				callbackURL: safeCallbackUrl(),
 			});
-	};
 
-	useEffect(() => {
-		const error = new URLSearchParams(window.location.search).get('error');
-		if (error === 'CredentialsSignin') setError('Felaktigt användarnamn eller lösenord');
-	}, []);
+			if (error) setError(errorMessage(error));
+		} catch (error) {
+			setError(errorMessage(error as { message?: string }));
+		} finally {
+			setSubmitting(false);
+		}
+	};
 
 	return (
 		<>
@@ -48,10 +61,29 @@ export default function LoginForm({ onSuccess }: { onSuccess: () => void }) {
 				className={cn(s.loginForm, submitting && s.submitting)}
 				onClick={(e) => e.stopPropagation()}
 			>
-				<input id='email' name='email' type='email' placeholder='E-post' />
-				<input id='password' name='password' type='password' placeholder='Lösenord' autoComplete='current-password' />
+				<input
+					id='email'
+					name='email'
+					type='email'
+					placeholder='E-post'
+					autoComplete='username'
+					required
+				/>
+				<input
+					id='password'
+					name='password'
+					type='password'
+					placeholder='Lösenord'
+					autoComplete='current-password'
+					required
+				/>
 
-				<button onClick={(e) => e.stopPropagation()}>Logga in</button>
+				<button onClick={(e) => e.stopPropagation()} disabled={submitting}>
+					Logga in
+				</button>
+				<Link href='/aterstall-losenord' className={s.forgot} onClick={(e) => e.stopPropagation()}>
+					Glömt lösenord?
+				</Link>
 			</form>
 			{error && (
 				<div className={s.loginError}>

@@ -1,30 +1,23 @@
-'use client'
+'use client';
 
-import s from './page.module.scss'
-import { useEffect } from 'react'
-import { signOut } from 'next-auth/react'
-import { sleep } from 'next-dato-utils/utils'
+import s from './page.module.scss';
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import { authClient } from '@/auth/auth-client';
 
 export default function Logout() {
+	const router = useRouter();
 
-  useEffect(() => {
-    const logout = async () => {
-      await sleep(500)
-      signOut({ callbackUrl: '/' }).then(() => {
-        console.log('Sign out success')
-      }).catch((error) => {
-        console.error('Sign out error', error)
-      })
-    }
-    logout()
+	useEffect(() => {
+		authClient
+			.signOut({})
+			.catch((error) => console.error('Sign out error', error))
+			.finally(() => router.replace('/'));
+	}, [router]);
 
-  }, [])
-
-  return (
-    <article className={s.article}>
-      <p>
-        Loggar ut...
-      </p>
-    </article>
-  )
+	return (
+		<article className={s.article}>
+			<p>Loggar ut...</p>
+		</article>
+	);
 }

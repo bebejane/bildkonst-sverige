@@ -1,8 +1,13 @@
 'use server';
 
-import { buildClient } from '@datocms/cma-client-browser';
-import { sendMail } from '@/lib/postmark';
 import { z } from 'zod';
+import {
+	safeSendEmail,
+	sendMemberConfirmationEmail,
+	sendNewMemberNotificationEmail,
+} from '@/lib/controllers/email';
+import { Mail, Member, MemberLevel } from '@/types/datocms';
+import client from '@/lib/client';
 
 const MemberForm = z.object({
 	organization: z.string().min(2, { message: 'Organisationsnamn måste vara minst 2 tecken' }),
@@ -20,13 +25,15 @@ type MemberForm = z.infer<typeof MemberForm>;
 
 export default async function createMember(
 	prevState: any,
-	formData: FormData
+	formData: FormData,
 ): Promise<{ data?: any; error?: string; invalid?: any[] }> {
 	try {
-		const client = buildClient({ apiToken: process.env.DATOCMS_API_TOKEN });
 		const itemTypes = await client.itemTypes.list();
 		const memberItemTypeId = itemTypes.find((itemType: any) => itemType.api_key === 'member')?.id;
-		const data = {};
+
+		if (!memberItemTypeId) throw new Error('Member item type not found');
+
+		const data: Record<string, FormDataEntryValue> = {};
 
 		Object.keys(MemberForm.strict().shape).forEach((key) => (data[key] = formData.get(key)));
 
@@ -38,27 +45,49 @@ export default async function createMember(
 			return { ...data, invalid };
 		}
 
-		const mail = (await client.items.list({ filter: { type: 'mail' } }))?.[0];
+		const mail = (await client.items.list<Mail>({ filter: { type: 'mail' } }))?.[0];
 
 		if (!mail) throw new Error('No mail template texts found');
 
-		const record = await client.items.create({
+		const record = await client.items.create<Member>({
 			item_type: {
 				type: 'item_type',
-				id: memberItemTypeId,
+				id: memberItemTypeId as Member['itemTypeId'],
 			},
 			...data,
 		});
 
-		await sendMail(record.email as string, 'member-confirmation', {
-			name: record.contact,
-			confirmation: mail.confirmation,
-		});
+		let levelLabel = String(data.level);
 
-		await sendMail(process.env.POSTMARK_FROM_EMAIL as string, 'new-member', {
-			name: record.contact,
-			url: `https://bildkonst-sverige.admin.datocms.com/editor/item_types/${record.id}`,
-		});
+		try {
+			const level = await client.items.find<MemberLevel>(String(data.level));
+			levelLabel = level.level ?? levelLabel;
+		} catch {
+			// Keep the id if the level item cannot be read.
+		}
+
+		await safeSendEmail(() =>
+			sendMemberConfirmationEmail({
+				to: record.email as string,
+				name: record.contact as string,
+				text: mail.confirmation,
+			}),
+		);
+
+		await safeSendEmail(() =>
+			sendNewMemberNotificationEmail({
+				to: process.env.POSTMARK_FROM_EMAIL as string,
+				content: [
+					`Organisation: ${record.organization ?? '–'}`,
+					`Organisationsnummer: ${record.organization_no ?? '–'}`,
+					`Kontaktperson: ${record.contact ?? '–'}`,
+					`E-post: ${record.email ?? '–'}`,
+					`Faktureringsadress: ${record.invoice_address ?? '–'}`,
+					`Medlemsnivå: ${levelLabel}`,
+				].join('\n'),
+				url: `${process.env.NEXT_PUBLIC_DATOCMS_BASE_EDITING_URL}/editor/item_types/${memberItemTypeId}/items/${record.id}`,
+			}),
+		);
 
 		return { data: record };
 	} catch (e) {

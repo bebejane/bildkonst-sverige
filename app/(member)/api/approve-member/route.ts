@@ -1,6 +1,6 @@
 import { basicAuth, cors } from 'next-dato-utils/route-handlers';
 import { NextResponse } from 'next/server';
-import { sendMail } from '@/lib/postmark';
+import { safeSendEmail, sendMemberApprovedEmail } from '@/lib/controllers/email';
 import { Mail, Member } from '@/types/datocms';
 import client from '@/lib/client';
 
@@ -24,12 +24,13 @@ export function POST(req: Request) {
 				const mail = (await client.items.list<Mail>({ filter: { type: 'mail' } }))?.[0];
 				if (!mail) throw new Error('No mail template texts found');
 
-				await sendMail(member.email as string, 'member-approved', {
-					welcome: mail.welcome,
-					name: member.contact,
-					action_url: `${process.env.NEXT_PUBLIC_SITE_URL}/logga-in`,
-					password: process.env.NEXTAUTH_URL_STATIC_PASSWORD,
-				});
+				await safeSendEmail(() =>
+					sendMemberApprovedEmail({
+						to: member.email as string,
+						name: member.contact as string,
+						text: mail.welcome,
+					}),
+				);
 			}
 			await client.items.update(id, { [field.attributes.api_key]: value });
 			return NextResponse.json({ success: true });

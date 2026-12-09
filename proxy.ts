@@ -1,17 +1,18 @@
-import { withAuth } from "next-auth/middleware"
+import { NextResponse } from 'next/server';
 
-export default withAuth((req) => { }, {
-  callbacks: {
-    authorized: ({ req, token }) => {
-      if ((req.nextUrl.pathname.startsWith('/medlem') && token === null)
-        && (new URL(req.url).searchParams.get('secret') !== process.env.DATOCMS_PREVIEW_SECRET)) {
-        return false
-      }
-      return true
-    }
-  }
-})
+// Exposes the requested URL to server components (the member layout uses it
+// for the login callback URL and the DatoCMS preview bypass).
+export function proxy(request: Request) {
+	const requestHeaders = new Headers(request.headers);
+	requestHeaders.set('x-url', request.url);
+
+	return NextResponse.next({
+		request: {
+			headers: requestHeaders,
+		},
+	});
+}
 
 export const config = {
-  matcher: ["/medlem", '/medlem/:path*']
+	matcher: ['/medlem', '/medlem/:path*'],
 };

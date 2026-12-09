@@ -7,16 +7,15 @@ import Link from 'next/link';
 
 type Props = {
 	searchParams: {
-		filter: string;
-		list: string;
-		tema: string;
+		filter?: string;
+		list?: string;
+		tema?: string;
 	};
 	allResources: AllResourcesQuery['allResources'];
 };
 
 export default function FilterBar({ searchParams, allResources }: Props) {
 	const [themes, setThemes] = useOptimistic(searchParams.tema ? searchParams.tema.split(',') : []);
-	console.log(searchParams.tema);
 	const allThemes = [];
 	allResources
 		.map(({ theme }) => theme.map(({ title }) => title))
@@ -29,9 +28,13 @@ export default function FilterBar({ searchParams, allResources }: Props) {
 		<nav className={cn(s.filter, filter && s.show)}>
 			<ul>
 				{allThemes.map((theme, idx) => {
-					const qs = (themes.includes(theme) ? themes.filter((c) => c !== theme) : [...themes, theme]).filter((c) => c);
+					const qs = (
+						themes.includes(theme) ? themes.filter((c) => c !== theme) : [...themes, theme]
+					).filter((c) => c);
 					const isSelected = themes.includes(theme);
-					const href = qs.length ? `?list=${list ? '1' : '0'}&tema=${qs.join(',')}` : `?list=${list ? '1' : '0'}`;
+					const href = qs.length
+						? `?list=${list ? '1' : '0'}&tema=${qs.join(',')}`
+						: `?list=${list ? '1' : '0'}`;
 
 					return (
 						<li key={idx} className={cn(isSelected && s.selected, 'date')}>

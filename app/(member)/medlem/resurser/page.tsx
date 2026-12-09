@@ -9,8 +9,19 @@ import FilterBar from './FilterBar';
 
 export const dynamic = 'auto';
 
-export default async function Resources({ searchParams }) {
+type SearchParams = Promise<{
+	filter?: string | string[];
+	list?: string | string[];
+	tema?: string | string[];
+}>;
+
+const firstValue = (value?: string | string[]) => (Array.isArray(value) ? value[0] : value);
+
+export default async function Resources({ searchParams }: { searchParams: SearchParams }) {
 	const sParams = await searchParams;
+	const filterParam = firstValue(sParams.filter);
+	const listParam = firstValue(sParams.list);
+	const temaParam = firstValue(sParams.tema);
 
 	const { allResources } = await apiQuery(AllResourcesDocument, {
 		all: true,
@@ -20,14 +31,8 @@ export default async function Resources({ searchParams }) {
 		},
 	});
 
-	const allThemes = [];
-	allResources
-		.map(({ theme }) => theme.map(({ title }) => title))
-		.flat()
-		.forEach((theme) => !allThemes.includes(theme) && allThemes.push(theme));
-
-	const list = searchParams.list === '1' ? true : false;
-	const themes: string[] = searchParams.tema ? searchParams.tema.split(',') : [];
+	const list = listParam === '1';
+	const themes: string[] = temaParam ? temaParam.split(',') : [];
 	const filterResources = allResources.filter(
 		({ theme }) => themes.length === 0 || theme.some(({ title }) => themes.includes(title)),
 	);
@@ -44,7 +49,14 @@ export default async function Resources({ searchParams }) {
 	return (
 		<article className={s.container}>
 			<h3>Resurser</h3>
-			<FilterBar searchParams={sParams} allResources={allResources} />
+			<FilterBar
+				searchParams={{
+					filter: filterParam ?? '',
+					list: listParam ?? '',
+					tema: temaParam ?? '',
+				}}
+				allResources={allResources}
+			/>
 			{!list ? (
 				<ul className={cn('grid', s.resources)}>
 					{filterResources.map(

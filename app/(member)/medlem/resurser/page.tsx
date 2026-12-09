@@ -3,7 +3,7 @@ import cn from 'classnames';
 import { AllResourcesDocument } from '@/graphql';
 import { apiQuery } from 'next-dato-utils/api';
 import { Metadata } from 'next';
-import Content from '@/components/Content';
+import Content from '@/components/content/Content';
 import Link from 'next/link';
 import FilterBar from './FilterBar';
 
@@ -29,10 +29,13 @@ export default async function Resources({ searchParams }) {
 	const list = searchParams.list === '1' ? true : false;
 	const themes: string[] = searchParams.tema ? searchParams.tema.split(',') : [];
 	const filterResources = allResources.filter(
-		({ theme }) => themes.length === 0 || theme.some(({ title }) => themes.includes(title))
+		({ theme }) => themes.length === 0 || theme.some(({ title }) => themes.includes(title)),
 	);
 
-	const sortByAuthor = (a: AllResourcesQuery['allResources'][0], b: AllResourcesQuery['allResources'][0]) => {
+	const sortByAuthor = (
+		a: AllResourcesQuery['allResources'][0],
+		b: AllResourcesQuery['allResources'][0],
+	) => {
 		if (!a.author && b.author) return 1;
 		if (a.author && !b.author) return -1;
 		return a.author === b.author ? 0 : a.author > b.author ? 1 : -1;
@@ -44,66 +47,72 @@ export default async function Resources({ searchParams }) {
 			<FilterBar searchParams={sParams} allResources={allResources} />
 			{!list ? (
 				<ul className={cn('grid', s.resources)}>
-					{filterResources.map(({ id, link, title, summary, subtitle, author, publisher, category, theme }) => (
-						<li key={id}>
-							<Link href={link.url} target='new' className={s.wrapper}>
-								<div>
-									<header>
-										<span className='date'>{category?.title}&nbsp;•&nbsp;</span>
-										<span className='date'>{theme.map(({ title }) => title).join(', ')}</span>
-									</header>
-									<h5>
-										{title}{' '}
-										{subtitle && (
-											<>
-												<br />—<br />
-												{subtitle}
-											</>
-										)}
-									</h5>
+					{filterResources.map(
+						({ id, link, title, summary, subtitle, author, publisher, category, theme }) => (
+							<li key={id}>
+								<Link href={link.url} target='new' className={s.wrapper}>
+									<div>
+										<header>
+											<span className='date'>{category?.title}&nbsp;•&nbsp;</span>
+											<span className='date'>{theme.map(({ title }) => title).join(', ')}</span>
+										</header>
+										<h5>
+											{title}{' '}
+											{subtitle && (
+												<>
+													<br />—<br />
+													{subtitle}
+												</>
+											)}
+										</h5>
 
-									<Content className='small' content={summary} />
-									<div className={s.meta}>
-										<span className='meta'>{[author, publisher].filter((s) => s).join(', ')}</span>
+										<Content className='small' content={summary} />
+										<div className={s.meta}>
+											<span className='meta'>
+												{[author, publisher].filter((s) => s).join(', ')}
+											</span>
+										</div>
 									</div>
-								</div>
-								<button>ÖPPNA</button>
-							</Link>
-						</li>
-					))}
+									<button>ÖPPNA</button>
+								</Link>
+							</li>
+						),
+					)}
 				</ul>
 			) : (
 				<table className={cn(s.list)}>
 					<tbody>
-						{filterResources.sort(sortByAuthor).map(({ id, link, title, subtitle, author, category, theme }) => (
-							<tr key={id}>
-								<td>
-									<h4>
+						{filterResources
+							.sort(sortByAuthor)
+							.map(({ id, link, title, subtitle, author, category, theme }) => (
+								<tr key={id}>
+									<td>
+										<h4>
+											<Link href={link.url} target='new'>
+												{author}
+											</Link>
+										</h4>
+									</td>
+									<td>
+										<h4>
+											<Link href={link.url} target='new'>
+												{title}
+												{subtitle && <> — {subtitle}</>}
+											</Link>
+										</h4>
+									</td>
+									<td className='date'>
 										<Link href={link.url} target='new'>
-											{author}
+											{category?.title}
 										</Link>
-									</h4>
-								</td>
-								<td>
-									<h4>
+									</td>
+									<td className='date'>
 										<Link href={link.url} target='new'>
-											{title}
-											{subtitle && <> — {subtitle}</>}
+											{theme.map(({ title }) => title).join(', ')}
 										</Link>
-									</h4>
-								</td>
-								<td className='date'>
-									<Link href={link.url} target='new'>
-										{category?.title}
-									</Link>
-								</td>
-								<td className='date'>
-									<Link href={link.url} target='new'>
-										{theme.map(({ title }) => title).join(', ')}
-									</Link>
-								</td>
-							</tr>
-						))}
+									</td>
+								</tr>
+							))}
 					</tbody>
 				</table>
 			)}

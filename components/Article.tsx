@@ -1,7 +1,7 @@
 'use server';
 
 import cn from 'classnames';
-import Content from '@/components/Content';
+import Content from '@/components/content/Content';
 import { format } from 'date-fns';
 import Image from '@/components/Image';
 
@@ -40,7 +40,9 @@ export default async function Article({
 				)}
 				{intro && (
 					<section className='intro'>
-						{publishedAt && <span className='date'>{format(new Date(publishedAt), 'yyyy-MM-dd')}</span>}
+						{publishedAt && (
+							<span className='date'>{format(new Date(publishedAt), 'yyyy-MM-dd')}</span>
+						)}
 						<Content content={intro} id={id} />
 					</section>
 				)}

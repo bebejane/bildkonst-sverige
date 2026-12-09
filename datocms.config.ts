@@ -15,15 +15,24 @@ export default {
 			const r = await getItemWithLinked(id);
 			return [`/${r.category.slug}/${r.slug}`];
 		},
-		politic_category: async (record) => [`/${record.slug}`, ...(await getItemReferenceRoutes(record.id))],
+		politic_category: async (record) => [
+			`/${record.slug}`,
+			...(await getItemReferenceRoutes(record.id)),
+		],
 		about: async (record) => [`/om-oss/${record.slug}`],
 		contact_page: async (record) => ['/kontakt'],
 		member_page: async (record) => ['/bli-medlem'],
 		member_level: async (record) => ['/bli-medlem'],
 		member: async (record) => null,
 		mail: async (record) => ['/bli-medlem'],
-		news: async (record) => [`/medlem/aktuellt/${record.slug}`, ...(await getItemReferenceRoutes(record.id))],
-		news_category: async (record) => [`/medlem/aktuellt`, ...(await getItemReferenceRoutes(record.id))],
+		news: async (record) => [
+			`/medlem/aktuellt/${record.slug}`,
+			...(await getItemReferenceRoutes(record.id)),
+		],
+		news_category: async (record) => [
+			`/medlem/aktuellt`,
+			...(await getItemReferenceRoutes(record.id)),
+		],
 		toolbox: async (record) => ['/medlem/verktygslada'],
 		staff: async (record) => ['/kontakt'],
 		resource: async (record) => ['/medlem/resurser'],
@@ -77,7 +86,7 @@ export default {
 			},
 		];
 
-		const { allAbouts, allPolitics } = await apiQuery<SiteMapQuery, SiteMapQueryVariables>(SiteMapDocument, {
+		const { allAbouts, allPolitics } = await apiQuery(SiteMapDocument, {
 			all: true,
 			variables: {
 				first: 100,

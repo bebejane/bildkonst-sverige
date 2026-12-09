@@ -3,14 +3,15 @@ import cn from 'classnames';
 import Link from 'next/link';
 import Image from '@/components/Image';
 import { recordToRoute } from '@/lib/routes';
-import ReadMore from '../ReadMore';
+import ReadMore from '@/components/ReadMore';
 
 type Props = {
 	data: TextBlockRecord;
 };
 
 export default async function TextBlock({ data: { id, headline, image, link, text } }: Props) {
-	const href = link.__typename === 'InternalLinkRecord' ? (await recordToRoute(link.link))?.[0] : link?.url;
+	const href =
+		link.__typename === 'InternalLinkRecord' ? (await recordToRoute(link.link))?.[0] : link?.url;
 	const target = link.__typename === 'ExternalLinkRecord' ? '_blank' : undefined;
 
 	return (

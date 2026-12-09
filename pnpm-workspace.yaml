@@ -1,0 +1,6 @@
+allowBuilds:
+  '@parcel/watcher': true
+  sharp: true
+  swiper: true
+minimumReleaseAgeExclude:
+  - sass@1.109.0

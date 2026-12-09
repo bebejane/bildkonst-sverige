@@ -7,7 +7,7 @@ import { apiQuery } from 'next-dato-utils/api';
 import { Metadata } from 'next';
 import Image from '@/components/Image';
 import Link from 'next/link';
-import Content from '@/components/Content';
+import Content from '@/components/content/Content';
 import { format } from 'date-fns';
 import ReadMore from '@/components/ReadMore';
 
@@ -28,23 +28,26 @@ export default async function News() {
 			<h3>Aktuellt för medlemmar</h3>
 			<div className='grid'>
 				<ul className={s.main}>
-					{extendedNews.map(({ image, slug, title, intro, _createdAt, category, link, twoColumns }) => (
-						<li key={slug} className={cn(twoColumns && s.two)}>
-							<Link href={`/medlem/aktuellt/${slug}`}>
-								{image && (
-									<figure>
-										<Image data={image.responsiveImage} />
-									</figure>
-								)}
-								<h2>{title}</h2>
-								<span className='date'>
-									{category?.title} • {format(new Date(_createdAt), 'yyyy-MM-dd')}
-								</span>
-								<Content className='intro' content={intro} /> &nbsp;<span className='date'>Läs mer »</span>
-								{link && <ReadMore link={link as InternalLinkRecord} />}
-							</Link>
-						</li>
-					))}
+					{extendedNews.map(
+						({ image, slug, title, intro, _createdAt, category, link, twoColumns }) => (
+							<li key={slug} className={cn(twoColumns && s.two)}>
+								<Link href={`/medlem/aktuellt/${slug}`}>
+									{image && (
+										<figure>
+											<Image data={image.responsiveImage} />
+										</figure>
+									)}
+									<h2>{title}</h2>
+									<span className='date'>
+										{category?.title} • {format(new Date(_createdAt), 'yyyy-MM-dd')}
+									</span>
+									<Content className='intro' content={intro} /> &nbsp;
+									<span className='date'>Läs mer »</span>
+									{link && <ReadMore link={link as InternalLinkRecord} />}
+								</Link>
+							</li>
+						),
+					)}
 				</ul>
 				<ul className={s.right}>
 					{shortNews.map(({ image, slug, title, intro, _createdAt, category, link }) => (

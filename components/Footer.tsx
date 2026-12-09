@@ -11,7 +11,7 @@ export default function Footer() {
 		<>
 			<footer className={s.footer}>
 				<div>
-					<span>© {new Date().getFullYear()} KonstKontoret</span>
+					<span>© {new Date().getFullYear()} Bildkonst Sverige</span>
 				</div>
 				<h1 className='logo'>
 					<Link href={'/'}>

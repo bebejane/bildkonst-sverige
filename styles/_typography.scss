@@ -1,15 +1,17 @@
+@use 'mediaqueries' as *;
+
 html,
 body {
-  font-size: 17px;
-  font-weight: normal;
+	font-size: 17px;
+	font-weight: normal;
 
-  @include mq($from: tablet) {
-    font-size: 24px;
-  }
+	@include mq($from: tablet) {
+		font-size: 24px;
+	}
 
-  @include mq($from: wide) {
-    font-size: 26px;
-  }
+	@include mq($from: wide) {
+		font-size: 26px;
+	}
 }
 
 h1,
@@ -17,93 +19,92 @@ h2,
 h3,
 h4,
 h5 {
-  font-family: $headline-font;
-  font-weight: normal;
+	font-family: var(--headline-font);
+	font-weight: normal;
 }
 
 h1,
 h2 {
-  font-weight: bold;
-  line-height: 1.25em;
-  font-family: $headline-font;
-  font-size: 1.2rem;
-  @include mq($from: desktop) {
-    font-size: 1.4rem;
-  }
+	font-weight: bold;
+	line-height: 1.25em;
+	font-family: var(--headline-font);
+	font-size: 1.2rem;
+	@include mq($from: desktop) {
+		font-size: 1.4rem;
+	}
 }
 
 h1,
 h2 {
-  padding-bottom: 0.7em;
-  text-align: center;
+	padding-bottom: 0.7em;
+	text-align: center;
 }
 
 .logo {
-  letter-spacing: 0.3em;
-  transition: all 0.5s;
-  line-height: 1 !important;
+	letter-spacing: 0.3em;
+	transition: all 0.5s;
+	line-height: 1 !important;
 
-  &:hover {
-    letter-spacing: 0.4em;
-    -webkit-text-stroke-width: 0px;
-    -webkit-text-stroke-color: black;
-    -webkit-text-fill-color: var(--orange);
-  }
+	&:hover {
+		letter-spacing: 0.4em;
+		-webkit-text-stroke-width: 0px;
+		-webkit-text-stroke-color: black;
+		-webkit-text-fill-color: var(--orange);
+	}
 }
 
 h3,
 button {
-  font-size: 0.85rem;
-  font-family: $headline-font;
-  margin-bottom: 0;
-  padding-bottom: 0;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  text-align: center;
+	font-size: 0.85rem;
+	font-family: var(--headline-font);
+	margin-bottom: 0;
+	padding-bottom: 0;
+	letter-spacing: 0.3em;
+	text-transform: uppercase;
+	text-align: center;
 }
 
 h4 {
-  font-size: 0.85rem;
-  font-family: $headline-font;
-  padding-top: 0.3rem;
-  padding-bottom: 0.3rem;
+	font-size: 0.85rem;
+	font-family: var(--headline-font);
+	padding-top: 0.3rem;
+	padding-bottom: 0.3rem;
 }
 
 h5 {
-  font-size: 1rem;
-  padding-bottom: 1rem;
-  padding-top: 1rem;
-  text-align: center;
+	font-size: 1rem;
+	padding-bottom: 1rem;
+	padding-top: 1rem;
+	text-align: center;
 }
 
 p {
-  line-height: var(--line-height);
+	line-height: var(--line-height);
 
-  strong {
-    font-family: $headline-font;
-    font-size: 0.95em;
-  }
+	strong {
+		font-family: var(--headline-font);
+		font-size: 0.95em;
+	}
 }
 
 .small p,
 p.small {
-  @include mq($from: desktop) {
-    font-size: 0.75rem;
-    @i;
-  }
+	@include mq($from: desktop) {
+		font-size: 0.75rem;
+	}
 }
 
 blockquote {
-  font-size: 1.2rem;
+	font-size: 1.2rem;
 }
 
 .intro p,
 .intro {
-  font-size: 1.2rem;
-  display: inline;
-  @include mq($from: desktop) {
-    font-size: 1.3rem;
-  }
+	font-size: 1.2rem;
+	display: inline;
+	@include mq($from: desktop) {
+		font-size: 1.3rem;
+	}
 }
 
 nav,
@@ -113,26 +114,26 @@ footer,
 .nav,
 label,
 figcaption {
-  font-family: $nav-font;
-  font-size: 0.7rem;
+	font-family: var(--nav-font);
+	font-size: 0.7rem;
 }
 
 figcaption {
-  line-height: var(--line-height);
+	line-height: var(--line-height);
 }
 
 .meta {
-  line-height: 1;
+	line-height: 1;
 }
 
 .date {
-  white-space: nowrap;
+	white-space: nowrap;
 }
 
 .nav {
-  font-size: 1rem;
+	font-size: 1rem;
 }
 
 strong {
-  font-weight: normal;
+	font-weight: normal;
 }

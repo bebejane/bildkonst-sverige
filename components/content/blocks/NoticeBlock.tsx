@@ -4,14 +4,17 @@ import Link from 'next/link';
 import Image from '@/components/Image';
 import { recordToRoute } from '@/lib/routes';
 import { format } from 'date-fns';
-import ReadMore from '../ReadMore';
+import ReadMore from '@/components/ReadMore';
 
 type Props = {
 	data: NoticeBlockRecord;
 };
 
-export default async function NoticeBlock({ data: { id, headline, image, link, text, category, date } }: Props) {
-	const href = link?.__typename === 'InternalLinkRecord' ? (await recordToRoute(link.link))?.[0] : link?.url;
+export default async function NoticeBlock({
+	data: { id, headline, image, link, text, category, date },
+}: Props) {
+	const href =
+		link?.__typename === 'InternalLinkRecord' ? (await recordToRoute(link.link))?.[0] : link?.url;
 	const target = link?.__typename === 'ExternalLinkRecord' ? '_blank' : undefined;
 
 	const content = (

@@ -3,9 +3,12 @@ import cn from 'classnames';
 import Link from 'next/link';
 import Image from '@/components/Image';
 import { format } from 'date-fns';
-import { render as structuredToMarkdown, renderNodeRule } from 'datocms-structured-text-to-markdown';
+import {
+	render as structuredToMarkdown,
+	renderNodeRule,
+} from 'datocms-structured-text-to-markdown';
 import { isLink } from 'datocms-structured-text-utils';
-import ReadMore from '../ReadMore';
+import ReadMore from '@/components/ReadMore';
 import { Markdown } from 'next-dato-utils/components';
 
 const markdownRenderOptions = {
